@@ -1,12 +1,22 @@
-#ifdef JOUEUR_H
+#ifndef JOUEUR_H
 #define JOUEUR_H
 
 typedef struct {
     char pseudo[15];
     int nbMachines;
     int nbParties;
-    int score[99][3]
+    int machine[99];
+    int score[99][3];
 }Joueur;
 
+typedef struct NoeudJoueur
+{
+    Joueur joueur;
+    int numero;
+    struct NoeudJoueur *suivant;
+} NoeudJoueur;
 
-#ifndef
+NoeudJoueur *chargerJoueurs(void);
+void libererJoueurs(NoeudJoueur *debut);
+
+#endif
