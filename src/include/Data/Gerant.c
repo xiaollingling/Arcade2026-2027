@@ -4,8 +4,6 @@
 
 void menuGerant(void)
 {
-    NoeudArcade *arcades = chargerArcades();
-    NoeudJoueur *joueurs = chargerJoueurs();
     int choix;
 
     do
