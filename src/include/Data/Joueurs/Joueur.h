@@ -1,6 +1,8 @@
 #ifndef JOUEUR_H
 #define JOUEUR_H
 
+/* Incorrect */
+
 typedef struct {
     char pseudo[15];
     int nbMachines;
@@ -18,5 +20,7 @@ typedef struct NoeudJoueur
 
 NoeudJoueur *chargerJoueurs(void);
 void libererJoueurs(NoeudJoueur *debut);
+
+void reserverMachine();
 
 #endif

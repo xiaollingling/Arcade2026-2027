@@ -1,8 +1,7 @@
 #ifndef LECTURE_H
 #define LECTURE_H
 
-#include "../../Data/Arcades/Arcades.h"
-#include "../../Data/Joueurs/Joueur.h"
+#include "src/include/Data/Gerant.h"
 
 void lireArcades(Arcades *arcade);
 void lireJoueur(Joueur *joueur);
