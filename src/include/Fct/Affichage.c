@@ -11,7 +11,7 @@
 void menuGerant() {
   clear();
   int choix;
-  char titre[27]="Veuillez choisir une option";
+  char titre[28]="Veuillez choisir une option";
   
   afficherTitres(titre);
   printf("1. Ajouter Machine\n");
@@ -60,7 +60,7 @@ void menuGerant() {
 void menuJoueur() {
   clear();
   int choix;
-  char titre[27]="Veuillez choisir une option";
+  char titre[28]="Veuillez choisir une option";
   
   afficherTitres(titre);
   printf("1. Machines Disponibles\n");
@@ -181,5 +181,6 @@ void afficherStatusJoueur(){
       "█ ▄▄▄█▄   █ █        █ ▄▄▄ █ █ █▄▄▄▄ ▄▄▄      █ ▀▄▀ █ █ ▄▄▄ █ █ █▄█ █   █ █   █ ▄▄▄ █ ▄█ █▄ █ ▄▄▄█▄ █ ▄ ▄▄█\n"
       "█▄▄▄▄▄█   █▄█        █▄█ █▄█ █▄▄▄▄▄█ █▄█      █▄█▀█▄█ █▄█ █▄█ █▄▄▄▄▄█   █▄█   █▄█ █▄█ █▄▄▄█ █▄▄▄▄▄█ █▄█▄▄▄█\n\n"
     );
+    sleep(2);
   };
 

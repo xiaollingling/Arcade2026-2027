@@ -1,9 +1,5 @@
 #include "Gerant.h"
 
-void menuGerant(void)
-{
-    int choix;
-
 void ajouterMachine(){
     
 };

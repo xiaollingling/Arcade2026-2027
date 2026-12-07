@@ -1,4 +1,6 @@
 .vscode/
-Obj/
+obj/
 output/
 *.o
+arcade
+main.d
