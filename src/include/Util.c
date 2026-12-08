@@ -9,6 +9,16 @@ void clear() {
   system("clear");
 }
 
+static size_t compterArcades(const Arcades *arcadess){
+  size_t nombre = 0;
+
+  while (arcadess != NULL) {
+    nombre++;
+    arcadess = arcadess->suivant;
+  }
+  return nombre;
+}
+
 int authentification() {
   int verification=0;
   //char motDePasse[6] = "12345";

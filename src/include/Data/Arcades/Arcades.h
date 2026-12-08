@@ -1,13 +1,13 @@
 #ifndef ARCADES_H
 #define ARCADES_H
 
-typedef struct {
+typedef struct Arcades {
     char nom[15];
-    int typeDeJeu;
+    char typeDeJeu[15];
     int etat;
     float prix;
-}Arcades;
-
+    struct Arcades *suivant;
+} Arcades;
 
 #endif
 

@@ -4,8 +4,10 @@
 void lireArcades(Arcades *arcade) {
   FILE *fArcade = fopen("src/include/Data/Arcades/m01.arcade", "r");
 
-  fscanf(fArcade, "%14s %d %d %f", arcade[0].nom, &arcade[0].typeDeJeu,
+  fscanf(fArcade, "%14s %14s %d %f", arcade[0].nom, arcade[0].typeDeJeu,
          &arcade[0].etat, &arcade[0].prix);
+  arcade[0].suivant = NULL;
+  fclose(fArcade);
 }
 
 void lireJoueur(Joueur *joueur) {
@@ -20,4 +22,5 @@ void lireJoueur(Joueur *joueur) {
            &joueur[0].score[i][0], &joueur[0].score[i][1],
            &joueur[0].score[i][2]);
   }
+  fclose(fJoueur);
 }

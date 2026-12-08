@@ -3,7 +3,7 @@
 
 #include "src/include/Fct/Deserialisation/Lecture.h"
 
-void creerArcades();
-void creerJoueurs();
+void creerArcades(void);
+void creerJoueurs(void);
 
 #endif

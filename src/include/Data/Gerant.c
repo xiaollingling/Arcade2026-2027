@@ -1,22 +1,96 @@
 #include "Gerant.h"
 
-void ajouterMachine(){
-    
-};
-void supprimerMachine(){
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-};
+void ajouterArcades(Arcades **arcadess, const Arcades *nouvelle,
+                    size_t position)
+{
+    Arcades *nouveau;
+    Arcades *courant;
+    size_t i;
 
-void remplacerMachine(int index){
+    nouveau = malloc(sizeof(Arcades));
+    if (nouveau == NULL) {
+        printf("Erreur : allocation memoire impossible.\n");
+        return;
+    }
+    *nouveau = *nouvelle;
 
-};
-void modifierMachine(){
+    if (position == 1) {
+        nouveau->suivant = *arcadess;
+        *arcadess = nouveau;
+    } else {
+        courant = *arcadess;
+        for (i = 1; i < position - 1; i++) {
+            courant = courant->suivant;
+        }
+        nouveau->suivant = courant->suivant;
+        courant->suivant = nouveau;
+    }
+}
 
-};
+void supprimerArcades(Arcades **arcadess, size_t position)
+{
+    Arcades *courant;
+    Arcades *aSupprimer;
+    size_t i;
 
-void rechercherMachine(){
+    if (position == 1) {
+        aSupprimer = *arcadess;
+        *arcadess = aSupprimer->suivant;
+    } else {
+        courant = *arcadess;
+        for (i = 1; i < position - 1; i++) {
+            courant = courant->suivant;
+        }
+        aSupprimer = courant->suivant;
+        courant->suivant = aSupprimer->suivant;
+    }
+    free(aSupprimer);
+}
 
-};
-void getListeMachines(){
+void remplacerArcades(Arcades **arcadess, size_t position,
+                      const Arcades *nouvelle)
+{
+    Arcades *courant = *arcadess;
+    Arcades remplacement;
+    size_t i;
 
-};
+    for (i = 1; i < position; i++) {
+        courant = courant->suivant;
+    }
+
+    remplacement = *nouvelle;
+    remplacement.suivant = courant->suivant;
+    *courant = remplacement;
+}
+
+void modifierArcades(Arcades *arcadess, const char *nom, int etat, float prix)
+{
+    Arcades *arcade = rechercherArcades(arcadess, nom);
+
+    arcade->etat = etat;
+    arcade->prix = prix;
+}
+
+Arcades *rechercherArcades(Arcades *arcadess, const char *nom)
+{
+    while (arcadess != NULL) {
+        if (strcmp(arcadess->nom, nom) == 0) {
+            return arcadess;
+        }
+        arcadess = arcadess->suivant;
+    }
+    return NULL;
+}
+
+void getListeArcades(const Arcades *arcadess)
+{
+    while (arcadess != NULL) {
+        printf("%s | type: %s | etat: %d | prix: %.2f\n", arcadess->nom,
+               arcadess->typeDeJeu, arcadess->etat, arcadess->prix);
+        arcadess = arcadess->suivant;
+    }
+}

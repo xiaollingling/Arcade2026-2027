@@ -1,19 +1,23 @@
 #ifndef GERANT_H
 #define GERANT_H
 
+#include <stddef.h>
+
 #include "src/include/Util.h"
 #include "Arcades/Arcades.h"
 #include "Joueurs/Joueur.h"
 
-/* TODO: Liste Chainée */
+void ajouterArcades(Arcades **arcadess, const Arcades *nouvelle,
+                    size_t position);
 
-void ajouterMachine();
-void supprimerMachine();
+void supprimerArcades(Arcades **arcadess, size_t position);
 
-void remplacerMachine(int index);
-void modifierMachine();
+void remplacerArcades(Arcades **arcadess, size_t position,
+                      const Arcades *nouvelle);
 
-void rechercherMachine();
-void getListeMachines();
+void modifierArcades(Arcades *arcadess, const char *nom, int etat, float prix);
+Arcades *rechercherArcades(Arcades *arcadess, const char *nom);
+
+void getListeArcades(const Arcades *arcadess);
 
 #endif

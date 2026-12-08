@@ -1,4 +1,5 @@
 #include "src/include/Data/Gerant.h"
+#include "src/include/Fct/Deserialisation/Lecture.h"
 #include "Affichage.h"
 
 #include <stdio.h>
@@ -6,7 +7,19 @@
 #include <string.h>
 #include <unistd.h>
 
-  // Menus
+//TODO: Completer ces fcts:
+//        -afficherSupression !!!
+//        -afficherMachines !!!
+//        -afficherAjout();
+//        -afficherModification();
+//        -afficherRemplacement(int index);
+//        -afficherRecherche();
+
+//Joueur
+void afficherStatusJoueur();
+
+
+// Menus
 
 void menuGerant() {
   clear();
@@ -26,29 +39,27 @@ void menuGerant() {
 
   switch(choix){
     case 1:
-      //ajouterMachine();
-      //getListeMachines();
-      //afficherMachines();
+      afficherAjout();
       break;
 
     case 2:
-      //modifierMachine();
+      afficherModification();
       break;
 
     case 3:
-      //supprimerMachine();
+      afficherSupression();
       break;
 
     case 4:
-      //remplacerMachine(int index);
+      afficherRemplacement(int index);
       break;
 
     case 5:
-      //rechercherMachine();
+      afficherRecherche();
       break;
 
     case 6:
-      //afficherMachines();
+      afficherMachines();
       break;
 
     default:
@@ -71,12 +82,12 @@ void menuJoueur() {
 
   switch(choix){
     case 1:
-      //getListeMachines();
-      //afficherMachinesDispo();
+      getListeMachines();
+      afficherMachinesDispo();
       break;
 
     case 2:
-      //afficherStatusJoueur()
+      afficherStatusJoueur();
       break;
 
     default:
@@ -118,18 +129,118 @@ void menuPrincipal() {
     printf("Au revoir... \033[34m(◞‸◟,) \n\n");
   }
 }
+  // Affichages des options Gerant
+
+void afficherAjout(){
+  Arcades nouvelle = {0};
+      size_t position;
+
+      printf("\nNom : ");
+      scanf("%14s", nouvelle.nom);
+      getchar();
+      printf("\nType de jeu : ");
+      scanf("%14s", nouvelle.typeDeJeu);
+      printf("\nEtat : ");
+      scanf("%d", &nouvelle.etat);
+      printf("\nPrix : ");
+      scanf("%f", &nouvelle.prix);
+      printf("\nPosition (1 a %zu) : ", nombre + 1);
+      scanf("%zu", &position);
+
+      if (position >= 1 && position <= nombre + 1) {
+        ajouterArcades(&arcadess, &nouvelle, position);
+      } else {
+        printf("Position invalide.\n");
+      }
+}
+
+void afficherModification(){
+  // Variables
+      char nom[15];
+      int etat;
+      float prix;
+
+  //Affichage lecture
+      printf("\nNom de la machine : ");
+      scanf("%14s", nom);
+      if (rechercherArcades(arcadess, nom) == NULL) {
+        printf("Machine introuvable.\n");
+        break;
+      }
+      printf("Nouvel etat : ");
+      scanf("%d", &etat);
+      printf("Nouveau prix : ");
+      scanf("%f", &prix);
+      
+      modifierArcades(arcadess, nom, etat, prix);
+}
+
+void afficherSupression(){
+  // Variables
+      size_t position;
+
+      printf("\nPosition a supprimer (1 a %zu) : ", nombre);
+      scanf("%zu", &position);
+
+      if (position >= 1 && position <= nombre) {
+        supprimerArcades(&arcadess, position);
+      } else {
+        printf("Position invalide.\n");
+      }
+}
+
+void afficherRemplacement(int index){
+  // Variables
+      Arcades nouvelle = {0};
+      size_t position;
+
+  //Affichage lecture
+
+      printf("Position a remplacer (1 a %zu) : ", nombre);
+      scanf("%zu", &position);
+      if (position < 1 || position > nombre) {
+        printf("Position invalide.\n");
+        break;
+      }
+      printf("Nouveau nom : ");
+      scanf("%14s", nouvelle.nom);
+      getchar();
+      printf("Nouveau type de jeu : ");
+      lireTexte(nouvelle.typeDeJeu, sizeof(nouvelle.typeDeJeu));
+      printf("Nouvel etat : ");
+      scanf("%d", &nouvelle.etat);
+      printf("Nouveau prix : ");
+      scanf("%f", &nouvelle.prix);
+
+      remplacerArcades(&arcadess, position, &nouvelle);
+}
+
+void afficherRecherche(){
+  // Variables
+      char nom[15];
+      Arcades *arcade;
+
+  //Affichage lecture
+      printf("\nNom de la machine : ");
+      scanf("%14s", nom);
+
+      arcade = rechercherArcades(arcadess, nom);
+
+      if (arcade == NULL) {
+        printf("Machine introuvable.\n");
+      } else {
+        printf("%s | type: %s | etat: %d | prix: %.2f\n", arcade->nom,
+               arcade->typeDeJeu, arcade->etat, arcade->prix);
+      }
+}
 
 void afficherMachines(){
+      getListeArcades(arcadess);
+  // Affichage lecture
 
-};
 
-void afficherMachinesDispo(){
+}
 
-};
-
-void afficherStatusJoueur(){
-
-};
   // ASCII et titres
 
   void afficherLogo() {
