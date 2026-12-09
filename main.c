@@ -3,6 +3,8 @@
 #include "src/include/Fct/Deserialisation/Initialise.h"
 
 int main(void) {
+  Arcades *arcadess = NULL;
+
   creerArcades();
   creerJoueurs();
 
@@ -10,9 +12,9 @@ int main(void) {
   // chargerJoueurs();
 
   clear();
-  afficherLogo();
+  //afficherLogo();
 
-  menuPrincipal();
+  menuPrincipal(&arcadess);
 
   afficherCreateurs();
   return 0;

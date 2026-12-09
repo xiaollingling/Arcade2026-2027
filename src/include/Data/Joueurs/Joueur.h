@@ -3,11 +3,12 @@
 
 
 typedef struct Joueur {
+    int  Id;
     char pseudo[15];
     int nbMachines;
     int nbParties;
-    int machine[10];
-    int score[10][3];
+   // int machine[10];
+   // int score[10][3];
     struct Joueur *suivant;
 } Joueur;
 

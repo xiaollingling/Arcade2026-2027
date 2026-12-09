@@ -15,9 +15,11 @@ void supprimerArcades(Arcades **arcadess, size_t position);
 void remplacerArcades(Arcades **arcadess, size_t position,
                       const Arcades *nouvelle);
 
-void modifierArcades(Arcades *arcadess, const char *nom, int etat, float prix);
+void modifierArcades(Arcades *arcadess, const char *nom, const char *etat, float prix);
+
 Arcades *rechercherArcades(Arcades *arcadess, const char *nom);
 
 void getListeArcades(const Arcades *arcadess);
+void getDispoArcades(const Arcades *arcadess);
 
 #endif

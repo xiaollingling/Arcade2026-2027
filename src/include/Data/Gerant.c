@@ -67,11 +67,11 @@ void remplacerArcades(Arcades **arcadess, size_t position,
     *courant = remplacement;
 }
 
-void modifierArcades(Arcades *arcadess, const char *nom, int etat, float prix)
+void modifierArcades(Arcades *arcadess, const char *nom, const char *etat, float prix)
 {
     Arcades *arcade = rechercherArcades(arcadess, nom);
 
-    arcade->etat = etat;
+    strcpy(arcade->etat, etat);
     arcade->prix = prix;
 }
 
@@ -88,9 +88,22 @@ Arcades *rechercherArcades(Arcades *arcadess, const char *nom)
 
 void getListeArcades(const Arcades *arcadess)
 {
+  afficherTitres("Machines");
     while (arcadess != NULL) {
-        printf("%s | type: %s | etat: %d | prix: %.2f\n", arcadess->nom,
-               arcadess->typeDeJeu, arcadess->etat, arcadess->prix);
+        printf("● titre: %s | type: %s | etat: %s | prix: %.2f\n",
+            arcadess->nom, arcadess->typeDeJeu, arcadess->etat, arcadess->prix);
+        arcadess = arcadess->suivant;
+    }
+}
+
+void getDispoArcades(const Arcades *arcadess)
+{
+  afficherTitres("Machines disponibles");
+    while (arcadess != NULL) {
+        if(strcmp(arcadess->etat, "disponible") == 0) {
+            printf("● titre: %s | type: %s | etat: %s | prix: %.2f\n",
+                arcadess->nom, arcadess->typeDeJeu, arcadess->etat, arcadess->prix);
+        }
         arcadess = arcadess->suivant;
     }
 }
