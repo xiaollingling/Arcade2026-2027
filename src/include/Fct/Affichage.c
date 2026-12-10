@@ -118,7 +118,7 @@ void afficherAjout(Arcades **arcade) {
   
   // Demande de saisie
   printf("\nNom : ");
-  scanf("%s", nouvelle->nom);
+  scanf("%14s", nouvelle->nom);
 
   Arcades *arcadeNom = rechercherArcades(*arcade, nouvelle->nom);
   if(arcadeNom != NULL && strcmp(nouvelle->nom, arcadeNom->nom)==0 ){
@@ -130,7 +130,7 @@ void afficherAjout(Arcades **arcade) {
   }
 
   printf("Type de jeu : ");
-  scanf("%s", nouvelle->typeDeJeu);
+  scanf("%14s", nouvelle->typeDeJeu);
 
   printf("Etat (0: en panne, 1: occupe, 2: disponible): ");
   if (scanf("%d", &etatTmp) != 1 || etatTmp < 0 || etatTmp > 2) {
@@ -181,7 +181,7 @@ void afficherModification(Arcades *arcade) {
 
   // Demande de saisie
   printf("\nNom de la machine : ");
-  scanf("%15s", nom);
+  scanf("%14s", nom);
 
   if (rechercherArcades(arcade, nom) == NULL) {
     printf("Machine introuvable.\n");
@@ -191,7 +191,7 @@ void afficherModification(Arcades *arcade) {
   }
 
   printf("Type de jeu : ");
-  scanf("%15s", typeDeJeu);
+  scanf("%14s", typeDeJeu);
 
   printf("Nouvel etat (0: en panne, 1: occupe, 2: disponible) : ");
   if (scanf("%d", &etat) != 1 || etat < 0 || etat > 2) {
@@ -235,7 +235,7 @@ void afficherSuppression(Arcades **arcade) {
 
   // Demande de saisie
   printf("\nNom de la machine : ");
-  scanf("%s", nom);
+  scanf("%14s", nom);
 
   Arcades *trouvee = rechercherArcades(*arcade, nom);
   if (trouvee == NULL) {
@@ -271,7 +271,7 @@ void afficherRemplacement(Arcades **arcadeT) {
 
   // Demande de saisie
   printf("\nNom de la machine : ");
-  scanf("%s", nom);
+  scanf("%14s", nom);
 
   Arcades *trouvee = rechercherArcades(*arcadeT, nom);
   if (trouvee == NULL) {
@@ -330,7 +330,7 @@ void afficherRecherche(Arcades *arcade) {
 
   // Demande de saisie
   printf("\nNom de la machine : ");
-  scanf("%s", nom);
+  scanf("%14s", nom);
 
   // Recherche d'une borne d'arcade
   Arcades *trouvee = rechercherArcades(arcade, nom);
@@ -382,7 +382,7 @@ void afficherStatusJoueur(Joueur *joueurs) {
 
   // Demande de saisie
   printf("\nPseudo : ");
-  scanf("%s", pseudo);
+  scanf("%14s", pseudo);
 
   // Recherche du Joueur via son pseudo
   Joueur *trouve = rechercherJoueurs(joueurs, pseudo);
