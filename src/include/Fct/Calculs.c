@@ -1,5 +1,5 @@
 #include "Calculs.h"
 
-float calculerDepenses(){
+float calculerDepenses() {
 
 };

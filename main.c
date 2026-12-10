@@ -3,18 +3,23 @@
 #include "src/include/Fct/Deserialisation/Initialise.h"
 
 int main(void) {
-  Arcades *arcadess = NULL;
 
-  creerArcades();
-  creerJoueurs();
+  // Initialisation
+  Arcades *listeArcade = NULL;
+  Joueur *listeJoueur = NULL;
 
-  // chargerArcades();
-  // chargerJoueurs();
+  creerArcade();
+  creerJoueur();
 
+  // Lecture des fichiers
+  lireArcades(&listeArcade);
+  lireJoueur(&listeJoueur);
+
+  // Lancement
   clear();
-  //afficherLogo();
+  afficherLogo();
 
-  menuPrincipal(&arcadess);
+  menuPrincipal(&listeArcade, &listeJoueur);
 
   afficherCreateurs();
   return 0;

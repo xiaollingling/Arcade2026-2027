@@ -3,7 +3,7 @@
 
 #include "src/include/Data/Gerant.h"
 
-void lireArcades(Arcades *arcade);
-void lireJoueur(Joueur *joueur);
+void lireArcades(Arcades **arcade);
+void lireJoueur(Joueur **joueur);
 
 #endif

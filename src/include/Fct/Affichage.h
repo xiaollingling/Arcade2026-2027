@@ -1,28 +1,24 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
-#include "../Data/Arcades/Arcades.h"
+#include "src/include/Data/Gerant.h"
 
+// Menus
 void menuGerant(Arcades **arcadess);
-void menuJoueur(Arcades **arcadess);
-void menuPrincipal(Arcades **arcadess);
+void menuJoueur(Arcades **arcadess, Joueur **joueurs);
+void menuPrincipal(Arcades **arcade, Joueur **joueurs);
 
-//Gerant
+// Gérant
 void afficherAjout(Arcades **arcadess);
 void afficherModification(Arcades *arcadess);
-void afficherSupression(Arcades **arcadess);/*
-void afficherRemplacement(Arcades **arcadess, int index);
+void afficherSupression(Arcades **arcadess); 
+void afficherRemplacement(Arcades **arcadess);
 void afficherRecherche(Arcades *arcadess);
-*/
-
-void afficherMachines(Arcades *arcadess, int disponible);
-
-//Joueur
+ 
+// Joueur
 void afficherStatusJoueur();
-void afficherMachinesDispo();
 
-void afficherLogo();
-void messageAuRevoir();
-void afficherCreateurs();
+// Gérant et Joueur
+void afficherMachines(Arcades *arcadess, int disponible);
 
 #endif

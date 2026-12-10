@@ -1,21 +1,67 @@
 #include "Lecture.h"
-#include <stdio.h>
 
-void lireArcades(Arcades *arcade) {
+void lireArcades(Arcades **arcade) {
   FILE *fArcade = fopen("src/include/Data/Arcades/m01.arcade", "r");
+  // Si le fichier ne s'ouvre pas
+  if (!fArcade) return;
 
-  fscanf(fArcade, "%14s %14s %11s %f", arcade[0].nom, arcade[0].typeDeJeu,
-         arcade[0].etat, &arcade[0].prix);
-  arcade[0].suivant = NULL;
+  // Initialisation de la liste
+  *arcade = NULL;
+  Arcades *courant = NULL;
+
+  // Lecture des arcades
+  while (!feof(fArcade)) {
+    Arcades *n = malloc(sizeof(Arcades));
+    if (fscanf(fArcade, "%14s %14s %d %f", n->nom, n->typeDeJeu,
+               &n->etat, &n->prix) != 4) {
+      free(n);
+      break;
+    }
+
+    n->suivant = NULL;
+    if (*arcade == NULL) {
+      // 'n' devient le premier élément de la liste 
+      *arcade = n;
+      courant = n;
+    } else {
+      // Sélectionnez la structure suivante
+      courant->suivant = n;
+      courant = n;
+    }
+  }
+
   fclose(fArcade);
-}
+}   
 
-void lireJoueur(Joueur *joueur) {
+void lireJoueur(Joueur **joueur) {
   FILE *fJoueur = fopen("src/include/Data/Joueurs/p01.joueur", "r");
+  // Si le fichier ne s'ouvre pas
+  if (!fJoueur) return;
 
-  fscanf(fJoueur, "%14s %d %d", joueur[0].pseudo, &joueur[0].nbMachines,
-         &joueur[0].nbParties);
+  // Initialisation de la liste
+  *joueur = NULL;
+  Joueur *courant = NULL;
 
+  // Lecture des arcades
+  while (!feof(fJoueur)) {
+    Joueur *n = malloc(sizeof(Joueur));
+    if (fscanf(fJoueur, "%14s %d %d", n->pseudo, &n->jetons,
+               &n->nbParties) != 3) {
+      free(n);
+      break;
+    }
+
+    n->suivant = NULL;
+    if (*joueur == NULL) {
+      // 'n' devient le premier élément de la liste 
+      *joueur = n;
+      courant = n;
+    } else {
+      // Sélectionnez la structure suivante
+      courant->suivant = n;
+      courant = n;
+    }
+  }
 
   fclose(fJoueur);
-}
+}   
