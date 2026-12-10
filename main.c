@@ -8,8 +8,8 @@ int main(void) {
   Arcades *listeArcade = NULL;
   Joueur *listeJoueur = NULL;
 
-  creerArcade();
-  creerJoueur();
+  //creerArcade();
+  //creerJoueur();
 
   // Lecture des fichiers
   lireArcades(&listeArcade);

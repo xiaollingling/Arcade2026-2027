@@ -11,7 +11,7 @@ void menuPrincipal(Arcades **arcade, Joueur **joueurs);
 // Gérant
 void afficherAjout(Arcades **arcadess);
 void afficherModification(Arcades *arcadess);
-void afficherSupression(Arcades **arcadess); 
+void afficherSuppression(Arcades **arcadess); 
 void afficherRemplacement(Arcades **arcadess);
 void afficherRecherche(Arcades *arcadess);
  
