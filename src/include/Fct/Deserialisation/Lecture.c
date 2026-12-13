@@ -1,7 +1,7 @@
 #include "Lecture.h"
 
 void lireArcades(Arcades **arcade) {
-  FILE *fArcade = fopen("src/include/Data/Arcades/m01.arcade", "r");
+  FILE *fArcade = fopen("src/include/Donnees/Arcades/05WauthierYe.arcade", "r");
   // Si le fichier ne s'ouvre pas
   if (!fArcade) return;
 
@@ -34,7 +34,7 @@ void lireArcades(Arcades **arcade) {
 }   
 
 void lireJoueur(Joueur **joueur) {
-  FILE *fJoueur = fopen("src/include/Data/Joueurs/p01.joueur", "r");
+  FILE *fJoueur = fopen("src/include/Donnees/Joueurs/05WauthierYe.joueur", "r");
   // Si le fichier ne s'ouvre pas
   if (!fJoueur) return;
 

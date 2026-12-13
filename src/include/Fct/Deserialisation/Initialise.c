@@ -1,7 +1,7 @@
 #include "Initialise.h"
 
 void creerArcade() {
-  FILE *fichier = fopen("src/include/Data/Arcades/m01.arcade", "w");
+  FILE *fichier = fopen("src/include/Donnees/Arcades/05WauthierYe.arcade", "w");
 
   // Ecriture du fichier '.arcade'
   fprintf(fichier, "Pac-Man Arcade 0 3.7\n"
@@ -13,7 +13,7 @@ void creerArcade() {
 }
 
 void creerJoueur() {
-  FILE *fichier = fopen("src/include/Data/Joueurs/p01.joueur", "w");
+  FILE *fichier = fopen("src/include/Donnees/Joueurs/05WauthierYe.joueur", "w");
 
   // Ecriture du fichier '.joueur'
   fprintf(fichier, "Adrien 2 6\n"

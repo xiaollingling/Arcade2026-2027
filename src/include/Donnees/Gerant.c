@@ -13,7 +13,7 @@ void getListeArcades(const Arcades *arcadess) {
       strcpy(etatText, "en panne");
       break;
     case 1:
-      strcpy(etatText, "occupe");
+      strcpy(etatText, "occupé");
       break;
     case 2:
       strcpy(etatText, "disponible");

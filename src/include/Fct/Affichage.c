@@ -1,5 +1,5 @@
 #include "Affichage.h"
-#include "src/include/Data/Gerant.h"
+#include "src/include/Donnees/Gerant.h"
 #include "src/include/Fct/Deserialisation/Lecture.h"
 
 #include <stdio.h>
@@ -132,7 +132,7 @@ void afficherAjout(Arcades **arcade) {
   printf("Type de jeu : ");
   scanf("%14s", nouvelle->typeDeJeu);
 
-  printf("Etat (0: en panne, 1: occupe, 2: disponible): ");
+  printf("Etat (0: en panne, 1: occupé, 2: disponible): ");
   if (scanf("%d", &etatTmp) != 1 || etatTmp < 0 || etatTmp > 2) {
     viderBuffer();
     printf("L'etat que vous avez saisi est incorrect.\n");
@@ -193,7 +193,7 @@ void afficherModification(Arcades *arcade) {
   printf("Type de jeu : ");
   scanf("%14s", typeDeJeu);
 
-  printf("Nouvel etat (0: en panne, 1: occupe, 2: disponible) : ");
+  printf("Nouvel etat (0: en panne, 1: occupé, 2: disponible) : ");
   if (scanf("%d", &etat) != 1 || etat < 0 || etat > 2) {
     viderBuffer();
     printf("L'etat que vous avez saisi est incorrect.\n");
@@ -287,7 +287,7 @@ void afficherRemplacement(Arcades **arcadeT) {
   printf("Nouveau type de jeu : ");
   scanf("%14s", nouvelle.typeDeJeu);
 
-  printf("Nouvel etat (0: en panne, 1: occupe, 2: disponible) : ");
+  printf("Nouvel etat (0: en panne, 1: occupé, 2: disponible) : ");
   if (scanf("%d", &etatTmp) != 1 || etatTmp < 0 || etatTmp > 2) {
     viderBuffer();
     printf("Etat incorrect.\n");
@@ -339,14 +339,14 @@ void afficherRecherche(Arcades *arcade) {
     printf("Machine introuvable.\n");
   } else {
     char etatText[11];
-    int etatTmp= arcade->etat;
+    int etatTmp= trouvee->etat;
 
     switch (etatTmp) {
       case 0:
       strcpy(etatText, "en panne");
       break;
     case 1:
-      strcpy(etatText, "occupe");
+      strcpy(etatText, "occupé");
       break;
     case 2:
       strcpy(etatText, "disponible");
@@ -391,7 +391,7 @@ void afficherStatusJoueur(Joueur *joueurs) {
   if (trouve == NULL) {
     printf("Joueur introuvable.\n");
   } else {
-    printf("        ● Machines jouée: %d | Nombre de parties: %d\n",
+    printf("        ● Jetons: %d | Nombre de parties: %d\n",
            trouve->jetons, trouve->nbParties);
   }
 

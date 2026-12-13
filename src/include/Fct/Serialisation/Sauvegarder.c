@@ -1,7 +1,7 @@
 #include "Sauvegarder.h"
 
 void sauvegarderArcades(const Arcades *arcadess) {
-    FILE *fArcade = fopen("src/include/Data/Arcades/m01.arcade", "w");
+    FILE *fArcade = fopen("src/include/Donnees/Arcades/05WauthierYe.arcade", "w");
 
     // Sauvegarde des arcades
     while (arcadess != NULL) {
@@ -13,7 +13,7 @@ void sauvegarderArcades(const Arcades *arcadess) {
 }
 
 void sauvegarderJoueur(const Joueur *joueur) {
-  FILE *fJoueur = fopen("src/include/Data/Joueurs/p01.joueur", "w");
+  FILE *fJoueur = fopen("src/include/Donnees/Joueurs/05WauthierYe.joueur", "w");
 
   // Sauvegarde des joueurs
   fprintf(fJoueur, "%14s %d %d\n", joueur->pseudo, joueur->jetons,

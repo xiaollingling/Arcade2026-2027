@@ -1,7 +1,7 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
-#include "src/include/Data/Gerant.h"
+#include "src/include/Donnees/Gerant.h"
 
 // Menus
 void menuGerant(Arcades **arcadess);
